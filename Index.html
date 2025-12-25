@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision | Next-Gen Image Generator</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Transform your imagination into stunning AI-generated images with AI Vision's next-generation image generator.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./footer.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-gradient-orb orb-1"></div>
+        <div class="bg-gradient-orb orb-2"></div>
+        <div class="bg-grid"></div>
+
+        <!-- Navigation -->
+        <nav class="glass-nav">
+            <div class="logo">
+                <i class="ri-shining-2-fill"></i>
+                <span>AIVision</span>
+            </div>
+            <div class="nav-links">
+                <a href="#generator" class="active">Create</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <div class="nav-actions">
+                <a href="signin.html" class="btn-secondary">Sign In</a>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="ri-sparkling-2-fill"></i>
+                        <span>Powered by Advanced AI</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-main">Imagine the</span>
+                        <span class="title-highlight typing-text">Future</span>
+                        <span class="cursor"></span>
+                    </h1>
+                    <p class="hero-subtitle">Transform your ideas into stunning visuals with cutting-edge artificial intelligence. Create, iterate, and bring your vision to life in seconds.</p>
+                    <div class="hero-cta">
+                        <a href="#generator" class="btn-primary">
+                            <span>Start Creating</span>
+                            <i class="ri-arrow-right-line"></i>
+                        </a>
+                        <a href="#gallery" class="btn-secondary-outline">
+                            <span>View Gallery</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generator Section -->
+            <section id="generator" class="generator-section">
+                <div class="generator-container glass-panel">
+                    <!-- Left: Controls -->
+                    <div class="controls-panel">
+                        <!-- Prompt Input Group -->
+                        <div class="prompt-container">
+                            <div class="prompt-header">
+                                <span>✨</span>
+                                <h3>Describe Your Image</h3>
+                            </div>
+                            <div class="textarea-wrapper">
+                                <textarea 
+                                    id="promptInput"
+                                    class="prompt-input" 
+                                    placeholder="Describe the image you want to generate...
+
+Examples:
+• A cyberpunk cityscape at night with neon lights
+• A cute panda wearing sunglasses on a beach  
+• A magical forest with glowing mushrooms"
+                                    rows="6"
+                                    maxlength="500"
+                                ></textarea>
+                                <div class="input-footer">
+                                    <button class="icon-btn small" id="randomPrompt" title="Surprise Me">
+                                        <i class="ri-shuffle-line"></i>
+                                    </button>
+                                    <div class="character-count">
+                                        <span class="current" id="charCurrent">0</span>/<span class="max">500</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Style Preset Group -->
+                        <div class="control-group">
+                            <div class="section-title">
+                                <i class="ri-palette-line"></i>
+                                <span>Style Preset</span>
+                            </div>
+                            <div class="style-cards" id="styleOptions">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Advanced Settings -->
+                        <div class="accordion">
+                            <div class="accordion-header" id="advancedSettingsToggle">
+                                <span><i class="ri-settings-4-line"></i> Advanced Settings</span>
+                                <i class="ri-arrow-down-s-line chevron"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="setting-item">
+                                    <label>Aspect Ratio</label>
+                                    <div class="ratio-options">
+                                        <button class="ratio-btn active" data-ratio="1:1" title="Square">1:1</button>
+                                        <button class="ratio-btn" data-ratio="16:9" title="Landscape">16:9</button>
+                                        <button class="ratio-btn" data-ratio="9:16" title="Portrait">9:16</button>
+                                        <button class="ratio-btn" data-ratio="4:3" title="Classic">4:3</button>
+                                    </div>
+                                </div>
+                                <div class="setting-item slider-container">
+                                    <label>
+                                        <span>Image Strength</span>
+                                        <span class="value-display" id="guidanceValue">7.5</span>
+                                    </label>
+                                    <input type="range" class="styled-slider" min="1" max="20" step="0.5" value="7.5" id="guidanceScale">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="generateBtn" class="btn-primary full-width">
+                            <i class="ri-sparkling-2-fill"></i> Generate Art
+                        </button>
+                    </div>
+
+                    <!-- Right: Preview -->
+                    <div class="preview-panel">
+                        <div class="preview-container" id="previewContainer">
+                            <div class="placeholder-state">
+                                <i class="ri-image-add-line"></i>
+                                <p class="placeholder-text">Your masterpiece will appear here</p>
+                            </div>
+                            
+                            <div class="loading-state hidden" id="loadingState">
+                                <div class="loader-visual">
+                                    <div class="loading-spinner"></div>
+                                </div>
+                                <div class="loading-steps">
+                                    <div class="step" data-step="1">Initializing AI...</div>
+                                    <div class="step" data-step="2">Generating Noise...</div>
+                                    <div class="step" data-step="3">Refining Details...</div>
+                                    <div class="step" data-step="4">Final Polish...</div>
+                                </div>
+                            </div>
+
+                            <div class="result-state hidden" id="resultState">
+                                <img id="generatedImage" src="" alt="Generated Art">
+                                <div class="image-overlay">
+                                    <div class="overlay-actions">
+                                        <button class="action-btn" id="downloadBtn" title="Download">
+                                            <i class="ri-download-line"></i>
+                                        </button>
+                                        <button class="action-btn" id="regenerateBtn" title="Regenerate">
+                                            <i class="ri-refresh-line"></i>
+                                        </button>
+                                        <button class="action-btn" id="shareBtn" title="Share">
+                                            <i class="ri-share-line"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section id="gallery" class="gallery-section">
+                <div class="section-header">
+                    <h2>Recent Creations</h2>
+                    <div class="filter-tabs">
+                        <button class="tab active">All</button>
+                        <button class="tab">Favorites</button>
+                        <button class="tab">Trending</button>
+                    </div>
+                </div>
+                <div class="masonry-grid" id="galleryGrid">
+                    <!-- Gallery items populated by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Modern Footer -->
+        <footer class="modern-footer">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="footer-brand">
+                        <i class="ri-shining-2-fill"></i>
+                        <span>AIVision</span>
+                    </div>
+                    <p class="footer-desc">Unleashing creativity through the power of artificial intelligence. Create, share, and inspire.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-link" aria-label="Discord"><i class="ri-discord-line"></i></a>
+                        <a href="#" class="social-link" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API Access</a></li>
+                        <li><a href="#">Showcase</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Vision. All rights reserved.</p>
+                <div class="footer-badges">
+                    <span>Powered by Pollinations AI</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
